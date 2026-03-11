@@ -11,13 +11,17 @@ class AdminAuthController
 {
     public function showLogin()
     {
-        $bodyClass = 'min-h-screen flex items-center justify-center bg-gray-100';
+        $bodyClass = 'justify-center bg-gray-100';
         $title = 'Ingreso admin';
-        View::render('admin/login',
-        compact(
-            'bodyClass',
-            'title'
-        )
+        $mainClass = 'flex flex-col item-center justify-center';
+        View::render(
+            'admin/login',
+            compact(
+                'bodyClass',
+                'title',
+                'mainClass'
+            ),
+            'layout/base'
         );
     }
 

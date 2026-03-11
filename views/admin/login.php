@@ -1,5 +1,4 @@
-<?php ob_start(); ?>
-<section class="w-full max-w-sm bg-white p-6 rounded-xl shadow">
+<section class="loginCard">
 
     <header class="flex flex-col items-center mb-6">
         <img
@@ -12,7 +11,7 @@
         </h1>
 
         <p class="mt-2 text-sm text-gray-500">
-            Bienvenido a Educovota
+            Bienvenido a Educovota Lite
         </p>
     </header>
 
@@ -60,8 +59,3 @@
     </form>
 
 </section>
-
-<?php
-$content = ob_get_clean();
-
-require __DIR__ . '/../layout/base.php';

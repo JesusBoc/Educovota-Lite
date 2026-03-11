@@ -12,14 +12,15 @@ class StudentController extends AdminController
     public function index()
     {
         $title = 'Estudiantes';
-        $bodyClass = 'min-h-screen flex bg-gray-100';
-
+        $bodyClass = 'dashboardBody';
+        $activeTab = 'estudiantes';
+        $mainClass = $this->mainClass;
         $db = Database::connection();
 
         $stmt = $db->query("
         SELECT id, identificacion, nombres, apellidos
         FROM estudiantes
-        ORDER BY id DESC
+        ORDER BY apellidos, nombres DESC
         ");
 
         $estudiantes = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -29,7 +30,9 @@ class StudentController extends AdminController
             compact(
                 'title',
                 'estudiantes',
-                'bodyClass'
+                'bodyClass',
+                'activeTab',
+                'mainClass'
             ),
             'layout/admin'
         );
@@ -65,20 +68,11 @@ class StudentController extends AdminController
         exit;
     }
 
-    public function showImport()
-    {
-        View::render(
-            'admin/estudiantes/import',
-            ['title' => 'Importar estudiantes'],
-            'layout/admin'
-        );
-    }
-
     public function import()
     {
         if (!isset($_FILES['csv']) || $_FILES['csv']['error'] !== UPLOAD_ERR_OK) {
             $_SESSION['error'] = 'Error al subir archivo';
-            header('Location: /admin/estudiantes/import');
+            header('Location: /admin/estudiantes');
             exit;
         }
 
@@ -89,17 +83,28 @@ class StudentController extends AdminController
         $db->beginTransaction();
 
         try {
-            // Saltar header
-            fgetcsv($handle);
+
+            $headers = fgetcsv($handle);
+
+            [$headers, $missing] = $this->getMissingHeaders($headers);
+
+            if (!empty($missing)) {
+                $_SESSION['error'] = "Al CSV le faltan las columnas: " . implode(", ", $missing);
+                header("Location: /admin/estudiantes");
+                exit;
+            }
 
             $stmt = $db->prepare("
-                INSERT OR IGNORE INTO estudiantes (identificacion, nombre, apellido)
+                INSERT OR IGNORE INTO estudiantes (identificacion, nombres, apellidos)
                 VALUES (?, ?, ?)
             ");
 
             while (($data = fgetcsv($handle)) !== false) {
-                [$identificacion, $nombre, $apellido] = $data;
-                $stmt->execute([$identificacion, $nombre, $apellido]);
+                $map = [];
+                for ($i = 0; $i < count($headers); $i++) {
+                    $map[$headers[$i]] = $data[$i];
+                }
+                $stmt->execute([$map['identificacion'], $map['nombres'], $map['apellidos']]);
             }
 
             $db->commit();
@@ -108,10 +113,52 @@ class StudentController extends AdminController
             $_SESSION['success'] = 'Importación completada';
         } catch (Exception $e) {
             $db->rollBack();
-            $_SESSION['error'] = 'Error en importación';
+            $_SESSION['error'] = 'Error en importación: ' . $e->getMessage();
         }
 
         header('Location: /admin/estudiantes');
         exit;
+    }
+
+    public function delete()
+    {
+        $db = Database::connection();
+
+        $stmt = $db->prepare(
+            "DELETE FROM estudiantes
+            WHERE id = :id
+            "
+        );
+
+        try {
+            $stmt->execute(
+                [
+                    'id' => $_POST['id']
+                ]
+            );
+        } catch (Exception $e) {
+            $_SESSION['error'] = 'Error al borrar: ' . $e->getMessage();
+        }
+
+        header('Location: /admin/estudiantes');
+        exit;
+    }
+
+    /**
+     * @param string[] $headers
+     */
+    private function getMissingHeaders(array $headers)
+    {
+        $expected = ['identificacion', 'nombres', 'apellidos'];
+
+        $headers = array_map(fn($h) => strtolower(trim($this->remove_utf8_bom($h))), $headers);
+        return [$headers, array_diff($expected, $headers)];
+    }
+
+    private function remove_utf8_bom(string $text)
+    {
+        $bom = pack('H*', 'EFBBBF');
+        $text = preg_replace("/^$bom/", '', $text);
+        return $text;
     }
 }

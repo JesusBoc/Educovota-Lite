@@ -10,14 +10,17 @@ class AuthController
 {
     public function showLogin(): void
     {
-        $bodyClass = 'min-h-screen flex items-center justify-center bg-gray-100';
+        $bodyClass = 'item-center justify-center bg-gray-100';
         $title = 'Login Estudiante';
+        $mainClass = 'flex flex-col item-center justify-center';
         View::render(
             'login',
             compact(
                 'title',
-                'bodyClass'
-            )
+                'bodyClass',
+                'mainClass'
+            ),
+            'layout/base'
         );
     }
 

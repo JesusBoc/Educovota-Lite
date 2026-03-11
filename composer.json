@@ -1,6 +1,6 @@
 {
     "name": "educovota/app",
-    "license": "MIT",
+    "license": "GNU",
     "autoload": {
         "psr-4": {
             "App\\": "src/"

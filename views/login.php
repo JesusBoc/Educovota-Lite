@@ -1,5 +1,4 @@
-<?php ob_start(); ?>
-<section class="w-full max-w-sm bg-white p-6 rounded-xl shadow">
+<section class="loginCard">
 
     <header class="flex flex-col items-center mb-6">
         <img
@@ -12,7 +11,7 @@
         </h1>
 
         <p class="mt-2 text-sm text-gray-500">
-            Bienvenido a Educovota
+            Bienvenido a Educovota Lite
         </p>
     </header>
 
@@ -35,20 +34,15 @@
                 name="identificacion"
                 required
                 placeholder="Ingresa tu número de documento"
-                class="w-full px-2 py-1 rounded-lg border border-gray-400 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                class="formInput">
         </div>
 
         <button
             type="submit"
-            class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-500 transition">
+            class="loginButton">
             Entrar
         </button>
 
     </form>
 
 </section>
-
-<?php
-$content = ob_get_clean();
-
-require __DIR__ . '/layout/base.php';

@@ -2,16 +2,21 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title><?= $title ?? 'Educovota' ?></title>
+    <title><?= $title ?? 'Educovota Lite' ?></title>
 
     <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/app.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/images/favicon.ico">
 
 </head>
-<body class="<?= $bodyClass ?? 'min-h-screen bg-gray-100' ?>">
-    <?= $content ?>
+<body class="flex flex-col min-h-screen <?= $bodyClass ?? 'bg-gray-200' ?>">
+    <main class="grow <?= $mainClass ?? '' ?>">
+        <?= $content ?>
+    </main>
+
+    <?php require __DIR__ . '/footer.php'; ?>
 </body>
+
 </html>

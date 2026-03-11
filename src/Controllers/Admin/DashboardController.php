@@ -11,7 +11,9 @@ class DashboardController extends AdminController
     public function index()
     {
         $title = 'Dashboard';
-        $bodyClass = 'min-h-screen bg-gray-100 flex';
+        $bodyClass = 'dashboardBody';
+        $activeTab = 'dashboard';
+        $mainClass = $this->mainClass;
         $db = Database::connection();
 
         $totalEstudiantes = $db->query(
@@ -54,7 +56,9 @@ class DashboardController extends AdminController
                 'totalEstudiantes',
                 'categorias',
                 'votosPorCategoria',
-                'bodyClass'
+                'bodyClass',
+                'activeTab',
+                'mainClass'
             ),
             'layout/admin'
         );

@@ -1,0 +1,29 @@
+{
+  "name": "educovota",
+  "version": "1.0.0",
+  "description": "<p align=\"center\">   <a href=\"https://sites.google.com/site/educolibre/educovota-votaciones-escolares\" target=\"_blank\">     <img src=\"https://i.postimg.cc/DzVFrkqK/Educo-Libre.jpg\" alt=\"EducoVota Logo\" width=\"120\">   </a> </p>",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "compile-css": "npx tailwindcss -i ./resources/css/tailwind.css -o ./public/css/app.css --minify",
+    "watch-css": "npx tailwindcss -i ./resources/css/tailwind.css -o ./public/css/app.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reinaldodu/educovota.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/reinaldodu/educovota/issues"
+  },
+  "homepage": "https://github.com/reinaldodu/educovota#readme",
+  "dependencies": {
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1"
+  }
+}
