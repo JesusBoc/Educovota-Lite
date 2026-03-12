@@ -27,27 +27,52 @@
             </div>
 
             <div>
-                <label for='categoria_id' class="block mb-1 font-medium">Categoría</label>
+                <label for="numero" class="block mb-1 font-medium">
+                    Numero
+                </label>
 
-                <select
-                    name="categoria_id"
+                <input
+                    id="numero"
+                    type="number"
+                    name="numero"
+                    min='1'
+                    required
                     class="w-full border rounded px-3 py-2">
-                    <?php foreach ($categorias as $c): ?>
-                        <option value="<?= $c['id'] ?>">
-                            <?= $c['nombre'] ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
             </div>
 
             <div>
-                <label class="block mb-1 font-medium">Foto</label>
+                <label class="block mb-1">
+                    <span class='font-medium'>Categoria</span>
+                    <select
+                        name="categoria_id"
+                        class="w-full border rounded px-3 py-2">
+                        <?php foreach ($categorias as $c): ?>
+                            <option value="<?= $c['id'] ?>">
+                                <?= $c['nombre'] ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            </div>
+
+            <div>
+                <label class="block mb-1">
+                    <span class='font-medium'>Foto</span>
+                    <input
+                        type="file"
+                        id="fotoInput"
+                        accept="image/*"
+                        required
+                        class="w-full">
+                </label>
+                <div class="border rounded w-64">
+                    <img id="preview" class="max-w-full hidden">
+                </div>
+
                 <input
-                    type="file"
-                    name="foto"
-                    accept="image/*"
-                    required
-                    class="w-full">
+                    type="hidden"
+                    name="foto_cropped"
+                    id="fotoCropped">
             </div>
 
             <button
@@ -58,6 +83,66 @@
 
         </form>
 
+        <script src="/js/cropper.min.js"></script>
+
+        <script>
+            let cropper
+            const input = document.getElementById('fotoInput')
+            const preview = document.getElementById('preview')
+            const form = document.querySelector('form')
+
+            input.addEventListener('change', e => {
+
+                const file = e.target.files[0]
+
+                if (!file) return
+
+                const url = URL.createObjectURL(file)
+
+                preview.src = url
+                preview.classList.remove('hidden')
+
+                if (cropper) {
+                    cropper.destroy()
+                }
+
+                cropper = new Cropper(preview, {
+                    aspectRatio: 3 / 4,
+                    viewMode: 1,
+                    autoCropArea: 1
+                })
+            })
+
+            form.addEventListener('submit', e => {
+
+                if (!cropper) return
+
+                e.preventDefault()
+
+                const canvas = cropper.getCroppedCanvas({
+                    width: 300,
+                    height: 400
+                })
+
+                canvas.toBlob(blob => {
+
+                    const reader = new FileReader()
+
+                    reader.onloadend = () => {
+
+                        document.getElementById('fotoCropped').value =
+                            reader.result
+
+                        form.submit()
+                    }
+
+                    reader.readAsDataURL(blob)
+
+                }, 'image/jpeg')
+
+            })
+        </script>
+
     <?php else: ?>
 
         <p class="italic text-center">Debes crear categorias antes de crear candidatos</p>
@@ -65,5 +150,3 @@
     <?php endif ?>
 
 </div>
-
-<?php

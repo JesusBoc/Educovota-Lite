@@ -2,7 +2,7 @@
   <p class="font-bold">EducoVota Lite</p>
   <p>
     Inspirado en el sistema original de 
-    <a href="URL_DEL_REPO_ORIGINAL" class="underline hover:text-blue-600">Reinaldo Duque Serna</a>.
+    <a href="https://github.com/reinaldodu/educovota" class="underline hover:text-blue-600">Reinaldo Duque Serna</a>.
   </p>
   <p class="mt-2 text-xs opacity-75">
     Liberado bajo <span class="font-mono">GNU GPL v3</span>. 

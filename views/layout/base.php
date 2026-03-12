@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title><?= $title ?? 'Educovota Lite' ?></title>
 
+    <link rel="stylesheet" href="/css/cropper.css">
+
     <!-- Tailwind -->
     <link rel="stylesheet" href="/css/app.css">
 

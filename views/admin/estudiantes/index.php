@@ -5,7 +5,7 @@
         <a href="/admin/estudiantes/create" class="bg-blue-500 h-full md:w-max hover:bg-blue-700 text-center text-white font-bold py-2 px-4 rounded">
             Nuevo
         </a>
-        <button class="bg-green-500 hover:bg-green-700 text-white w-full md:w-max font-bold py-2 px-4 rounded" onclick="document.getElementById('importModal').showModal()">
+        <button class="bg-green-500 cursor-pointer hover:bg-green-700 text-white w-full md:w-max font-bold py-2 px-4 rounded" onclick="document.getElementById('importModal').showModal()">
             Importar CSV
         </button>
     </div>
@@ -14,10 +14,6 @@
     <p class="text-red-600 text-sm mb-4">
         <?= $_SESSION['error'];
         unset($_SESSION['error']); ?>
-    </p>
-    <p class="text-red-600 text-sm mb-4">
-        <?= $_SESSION['auxmsg'];
-        unset($_SESSION['auxmsg']); ?>
     </p>
 <?php endif; ?>
 <div class="bg-white shadow rounded">

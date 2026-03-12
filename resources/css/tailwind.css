@@ -41,3 +41,7 @@ dialog {
     @apply backdrop:bg-gray-900/50;
     margin: auto;
 }
+
+.ballotCard {
+    @apply  bg-white border rounded-lg overflow-hidden shadow-sm transition peer-checked:border-blue-600 peer-checked:ring-2 peer-checked:ring-blue-500 hover:shadow-xl;
+}

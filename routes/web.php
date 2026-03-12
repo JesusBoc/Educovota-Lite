@@ -6,6 +6,7 @@ use App\Controllers\Admin\AdminAuthController;
 use App\Controllers\Admin\StudentController;
 use App\Controllers\Admin\CandidateController;
 use App\Controllers\Admin\CategoryController;
+use App\Controllers\Vote\VotingController;
 
 /** @var \App\Core\Router $router */
 $router->get('/', function () {
@@ -65,7 +66,32 @@ $router->get(
     [CandidateController::class, 'index']
 );
 
+$router->post(
+    '/admin/candidatos',
+    [CandidateController::class, 'add']
+);
+
 $router->get(
     '/admin/categorias',
     [CategoryController::class, 'index']
+);
+
+$router->get(
+    '/admin/categorias/create',
+    [CategoryController::class, 'create']
+);
+
+$router->post(
+    '/admin/categorias',
+    [CategoryController::class, 'add']
+);
+
+$router->get(
+    '/votar',
+    [VotingController::class, 'next']
+);
+
+$router->post(
+    '/votar',
+    [VotingController::class, 'store']
 );
