@@ -45,3 +45,7 @@ dialog {
 .ballotCard {
     @apply  bg-white border rounded-lg overflow-hidden shadow-sm transition peer-checked:border-blue-600 peer-checked:ring-2 peer-checked:ring-blue-500 hover:shadow-xl;
 }
+
+.chartCard {
+    @apply w-full h-max max-w-xl mx-auto p-4 bg-white rounded-lg shadow;
+  }

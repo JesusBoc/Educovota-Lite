@@ -19,11 +19,11 @@ abstract class AdminController
         $this->config['activeTab'] = $this->activeTab;
     }
 
-    protected function render(string $view) {
+    protected function render(string $view, string $layout = 'layout/admin') {
         View::render(
             $view,
             $this->config,
-            'layout/admin'
+            $layout
         );
     }
 }

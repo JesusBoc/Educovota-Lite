@@ -6,6 +6,7 @@ use App\Controllers\Admin\AdminAuthController;
 use App\Controllers\Admin\StudentController;
 use App\Controllers\Admin\CandidateController;
 use App\Controllers\Admin\CategoryController;
+use App\Controllers\Admin\API\APIOrchestator;
 use App\Controllers\Vote\VotingController;
 
 /** @var \App\Core\Router $router */
@@ -94,4 +95,19 @@ $router->get(
 $router->post(
     '/votar',
     [VotingController::class, 'store']
+);
+
+$router->get(
+    '/api',
+    [APIOrchestator::class, 'index']
+);
+
+$router->get(
+    '/api/resultados',
+    [APIOrchestator::class, 'results']
+);
+
+$router->get(
+    '/api/dashboard/resultados',
+    [APIOrchestator::class, 'dashboardResults']
 );
