@@ -1,7 +1,7 @@
 {
   "name": "educovota",
   "version": "1.0.0",
-  "description": "<p align=\"center\">   <a href=\"https://sites.google.com/site/educolibre/educovota-votaciones-escolares\" target=\"_blank\">     <img src=\"https://i.postimg.cc/DzVFrkqK/Educo-Libre.jpg\" alt=\"EducoVota Logo\" width=\"120\">   </a> </p>",
+  "description": "Inspirado por Educovota, rediseñado como motor lightweight",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -12,16 +12,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/reinaldodu/educovota.git"
+    "url": "git+https://github.com/JesusBoc/Educovota-Lite.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/reinaldodu/educovota/issues"
+    "url": "https://github.com/JesusBoc/Educovota-Lite/issues"
   },
-  "homepage": "https://github.com/reinaldodu/educovota#readme",
+  "homepage": "https://github.com/JesusBoc/Educovota-Lite#readme",
   "dependencies": {
     "chart.js": "^4.5.1",
     "esbuild": "^0.27.4",
