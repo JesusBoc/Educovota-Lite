@@ -86,4 +86,8 @@ class ApiResults
 
         return ['charts' => $charts];
     }
+
+    public function participacion(){
+        return $this->vote_service->participation();
+    }
 }

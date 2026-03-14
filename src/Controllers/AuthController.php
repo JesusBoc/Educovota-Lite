@@ -4,24 +4,35 @@ namespace App\Controllers;
 
 use App\Core\Database;
 use App\Core\View;
+use App\Services\StudentService;
 use PDO;
 
-class AuthController
+class AuthController extends Controller
 {
+    private StudentService $student_service;
+
+    public function __construct()
+    {
+        $this->student_service = new StudentService(
+            Database::connection()
+        );
+    }
     public function showLogin(): void
     {
-        $bodyClass = 'item-center justify-center bg-gray-100';
-        $title = 'Login Estudiante';
-        $mainClass = 'flex flex-col item-center justify-center';
-        View::render(
-            'login',
-            compact(
-                'title',
-                'bodyClass',
-                'mainClass'
-            ),
-            'layout/base'
-        );
+        $currentStudent = $_SESSION['estudiante_id'] ?? null;
+        if (!is_null($currentStudent)) {
+            if ($this
+                ->student_service
+                ->studentExists($currentStudent)
+            ) {
+                header('Location: /votar');
+            }
+        }
+        $this->config['bodyClass'] = 'item-center justify-center bg-gray-100';
+        $this->config['title'] = 'Login Estudiante';
+        $this->config['mainClass'] = 'flex flex-col item-center justify-center';
+
+        $this->render('login');
     }
 
     public function login(): void

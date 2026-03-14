@@ -2,16 +2,15 @@
 
 namespace App\Controllers\Vote;
 
-use App\Core\View;
+use App\Controllers\Controller;
 use App\Core\Middleware\VotingAuth;
 use App\Core\Database;
 use PDO;
 
 use PDOException;
 
-class VotingController
+class VotingController extends Controller
 {
-    protected array $config;
     public function __construct()
     {
         VotingAuth::handle();
@@ -133,12 +132,4 @@ class VotingController
         exit;
     }
 
-    protected function render(string $view)
-    {
-        View::render(
-            $view,
-            $this->config,
-            'layout/base'
-        );
-    }
 }

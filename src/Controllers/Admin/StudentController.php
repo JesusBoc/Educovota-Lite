@@ -40,10 +40,9 @@ class StudentController extends AdminController
 
     public function create()
     {
-        View::render(
-            'admin/estudiantes/create',
-            ['title' => 'Crear Estudiante'],
-            'layout/admin'
+        $this->config['title'] = 'Crear Estudiante';
+        $this->render(
+            'admin/estudiantes/create'
         );
     }
 
@@ -52,7 +51,7 @@ class StudentController extends AdminController
         $db = Database::connection();
 
         $stmt = $db->prepare(
-            "INSERT INTO estudiantes (identificacion, nombre, apellido)
+            "INSERT INTO estudiantes (identificacion, nombres, apellidos)
             VALUES (?,?,?)"
         );
 

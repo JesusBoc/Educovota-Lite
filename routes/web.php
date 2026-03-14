@@ -48,6 +48,16 @@ $router->get(
 );
 
 $router->post(
+    '/admin/estudiantes',
+    [StudentController::class, 'store']
+);
+
+$router->get(
+    '/admin/estudiantes/create',
+    [StudentController::class, 'create']
+);
+
+$router->post(
     '/admin/estudiantes/import',
     [StudentController::class, 'import']
 );

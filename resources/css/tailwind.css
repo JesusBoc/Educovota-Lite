@@ -49,3 +49,7 @@ dialog {
 .chartCard {
     @apply w-full h-max max-w-xl mx-auto p-4 bg-white rounded-lg shadow;
   }
+
+.dashboardForm {
+    @apply bg-white p-6 rounded shadow space-y-4 max-w-xl m-auto;
+}
